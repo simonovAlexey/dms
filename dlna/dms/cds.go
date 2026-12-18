@@ -31,7 +31,7 @@ type contentDirectoryService struct {
 }
 
 func (cds *contentDirectoryService) updateIDString() string {
-	return fmt.Sprintf("%d", uint32(os.Getpid()))
+	return fmt.Sprintf("%d", cds.Server.catalog.id.Load())
 }
 
 type dmsDynamicStreamResource struct {
